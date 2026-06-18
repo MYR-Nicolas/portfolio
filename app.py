@@ -10,15 +10,15 @@ import streamlit as st
 # CONFIG
 # =========================
 st.set_page_config(
-    page_title="Nicolas Mayeur - Data Engineer | Data & Information Systems | IBM Z Technologies",
+    page_title="Nicolas Mayeur - Mainframe Developer | Modernization, Data & Information Systems",
     layout="wide",
 )
 
-PRESENTATION_TEXT = """Data Engineer specialized in information systems and data platforms. My background combines academic training in Economic and Financial Information Systems with hands-on experience in designing data solutions, process automation and data analytics.
+PRESENTATION_TEXT = """Mainframe Developer oriented toward modernization, data and information systems. My background combines academic training in Economic and Financial Information Systems with hands-on experience in data solutions, process automation and analytics.
 
-I am particularly interested in critical environments where reliability, security and system performance are essential. In this context, I am currently developing expertise in IBM Z and z/OS technologies, at the intersection of Data Engineering and Mainframe systems.
+I am currently developing expertise in IBM Z technologies, with a focus on COBOL, JCL, z/OS, DB2, VSAM, sequential files, batch processing and structured program design.
 
-My ambition is to contribute to high-value projects involving data management, information systems and the modernization of critical infrastructures.
+My ambition is to contribute to reliable and critical information systems while bringing a modern engineering culture through Python, SQL, GCP, PostgreSQL, Docker, Power BI and automation practices.
 """
 
 CV_FR_PATH = Path("assets/cv/CV_MAYEUR_Nicolas.pdf")
@@ -54,32 +54,25 @@ PROJECT_IMAGES: Dict[str, List[Path]] = {
         Path("assets/cv/slide/projet1/projet1slide8.png"),
         Path("assets/cv/slide/projet1/projet1slide9.png"),
     ],
-    "project_3": [
-        Path("assets/cv/slide/Project_3_Slide_1.png"),
-        Path("assets/cv/slide/Project_3_Slide_2.png"),
-        Path("assets/cv/slide/Project_3_Slide_3.png"),
-    ],
+
 }
 
 PROJECT_LINKS = {
     "project_4": "https://cobol-banking-system-dn4c9katgkfmmn9nb2qyl8.streamlit.app/",
     "project_1": "https://featurestore-ddtx8txqfrtjrnlozeybu5.streamlit.app/Pipeline_Monitoring",
     "project_2": "https://mlpricingoptimization-kxjlxkbc2fllxyyh46ndaj.streamlit.app/",
-    "project_3": "https://aiagentformonitoringinsight-mltbbbymjfxuwjlzz2dl8q.streamlit.app/",
 }
 
 PROJECT_TITLES = {
     "project_4": "COBOL Core Banking System",
     "project_1": "GCP Feature Store (Lakehouse)",
     "project_2": "ML Pricing Optimisation",
-    "project_3": "AI Agent for Monitoring Insight",
 }
 
 PROJECT_NUMS = {
     "project_4": "01",
     "project_1": "02",
     "project_2": "03",
-    "project_3": "04",
 }
 
 PROJECT_BADGE_GROUPS: Dict[str, List[tuple]] = {
@@ -97,10 +90,7 @@ PROJECT_BADGE_GROUPS: Dict[str, List[tuple]] = {
         ("ML Systems", "teal", ["Random Forest", "SHAP", "ML Pipelines", "Feature Engineering"]),
         ("Cloud & MLOps", "violet", ["FastAPI", "Docker", "Streamlit"]),
     ],
-    "project_3": [
-        ("ML Systems", "teal", ["LLM", "RAG", "Agent", "ML Pipelines"]),
-        ("Cloud & MLOps", "violet", ["Vertex AI", "GCP", "CI/CD"]),
-    ],
+    
 }
 
 IMAGE_DISPLAY_WIDTH = 1100
@@ -122,11 +112,9 @@ def truncate_text(text: str, max_chars: int = 320) -> str:
     text = text.strip()
     if len(text) <= max_chars:
         return text
-
     cut = text[:max_chars]
     if " " in cut:
         cut = cut.rsplit(" ", 1)[0]
-
     return cut + "\u2026"
 
 
@@ -136,7 +124,6 @@ def toggle_presentation() -> None:
 
 def render_section_label(label: str, num: str = "") -> None:
     num_html = f'<span class="section-num">{num}</span>' if num else ""
-
     st.markdown(
         f'<div class="section-label">{num_html}'
         f'<span class="section-text">{label}</span>'
@@ -147,20 +134,17 @@ def render_section_label(label: str, num: str = "") -> None:
 
 def render_badge_groups(groups: List[tuple]) -> str:
     html = '<div class="badge-groups">'
-
     for category, color, tags in groups:
         badges = "".join(
             f'<span class="badge badge-{color}">{tag}</span>'
             for tag in tags
         )
-
         html += (
             f'<div class="badge-group">'
             f'<span class="badge-category">{category}</span>'
             f'<div class="badge-row">{badges}</div>'
             f'</div>'
         )
-
     html += "</div>"
     return html
 
@@ -168,13 +152,11 @@ def render_badge_groups(groups: List[tuple]) -> str:
 def render_image_frame(image_path: Path, caption: Optional[str] = None) -> None:
     st.markdown('<div class="image-frame">', unsafe_allow_html=True)
     st.image(str(image_path), width=IMAGE_DISPLAY_WIDTH)
-
     if caption:
         st.markdown(
             f'<div class="carousel-counter">{caption}</div>',
             unsafe_allow_html=True,
         )
-
     st.markdown("</div>", unsafe_allow_html=True)
 
 
@@ -189,7 +171,6 @@ def render_project_carousel(
 ) -> None:
     with st.container(key=container_key):
         badges_html = render_badge_groups(badge_groups) if badge_groups else ""
-
         st.markdown(
             f'<div class="project-header">'
             f'<span class="project-num">{num}</span>'
@@ -202,7 +183,7 @@ def render_project_carousel(
         if url:
             _, col, _ = st.columns([2, 1.5, 2])
             with col:
-                st.link_button("View project →", url, width="stretch")
+                st.link_button("View Demo", url, use_container_width=True, type="primary")
 
         valid_images = [image for image in images if image.exists()]
 
@@ -218,30 +199,19 @@ def render_project_carousel(
             return
 
         state_key = f"{key_prefix}_idx"
-
         if state_key not in st.session_state:
             st.session_state[state_key] = 0
 
         left, center, right = st.columns([1, 10, 1])
-
         with left:
             if st.button("←", key=f"{key_prefix}_prev"):
-                st.session_state[state_key] = (
-                    st.session_state[state_key] - 1
-                ) % len(valid_images)
-
+                st.session_state[state_key] = (st.session_state[state_key] - 1) % len(valid_images)
         with right:
             if st.button("→", key=f"{key_prefix}_next"):
-                st.session_state[state_key] = (
-                    st.session_state[state_key] + 1
-                ) % len(valid_images)
-
+                st.session_state[state_key] = (st.session_state[state_key] + 1) % len(valid_images)
         with center:
             idx = st.session_state[state_key]
-            render_image_frame(
-                valid_images[idx],
-                f"{idx + 1} / {len(valid_images)}",
-            )
+            render_image_frame(valid_images[idx], f"{idx + 1} / {len(valid_images)}")
 
 
 # =========================
@@ -252,281 +222,413 @@ if "presentation_expanded" not in st.session_state:
 
 
 # =========================
-# CSS
+# CSS — thème app.py
 # =========================
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --soft: #94a3b8;
+    --line: rgba(226,232,240,0.95);
+    --card: rgba(255,255,255,0.94);
+    --blue: #2563eb;
+    --blue-dark: #1e3a8a;
+    --violet: #6366f1;
+    --green: #059669;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
 
 .stApp {
-    background: #F0F4FF;
-    color: #0F1A3E;
+    background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(99,102,241,0.10), transparent 24%),
+        linear-gradient(180deg, #f8fbff 0%, #f6f8fc 45%, #f8fafc 100%);
+    color: var(--ink);
 }
 
 div.block-container {
-    max-width: 1160px;
-    padding-top: 0;
-    padding-bottom: 5rem;
+    max-width: 1120px;
+    padding: 1.4rem 2.5rem 5rem;
 }
 
 header[data-testid="stHeader"] { background: transparent; }
 #MainMenu, footer { visibility: hidden; }
 [data-testid="stToolbar"] { display: none; }
 
-html, body, [class*="css"] {
-    font-family: 'Outfit', sans-serif;
-    -webkit-font-smoothing: antialiased;
+h1, h2, h3 {
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    font-family: 'Inter', sans-serif;
 }
 
+/* HERO — inspired by main.py, without changing project content */
 .st-key-hero_box {
-    background: #2D5BE3;
-    margin-left: -1rem;
-    margin-right: -1rem;
-    padding: 3.5rem 4rem 3.2rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 54%, #2563eb 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 2.4rem 2.2rem 2.1rem;
+    margin: 0 0 1.8rem;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 18px 45px rgba(30,58,138,0.22);
+}
+
+.st-key-hero_box::before {
+    content: "";
+    position: absolute;
+    inset: -35% -20% auto auto;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 62%);
+    pointer-events: none;
 }
 
 .hero-eyebrow {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 0.9rem;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 0.55rem;
 }
 
 .hero-name {
-    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-size: clamp(2.15rem, 5vw, 3.25rem);
     font-weight: 900;
     color: #ffffff;
-    letter-spacing: -1.5px;
-    line-height: 1.05;
-    margin-bottom: 1.2rem;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+    margin-bottom: 1.25rem;
 }
 
+/* SECTION LABELS — stronger visual separators */
 .section-label {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
-    margin: 2.2rem 0 1.1rem;
+    gap: 1rem;
+    margin: 3rem 0 1.25rem;
+    padding-bottom: 1rem;
 }
 
 .section-num {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: #2D5BE3;
-    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .section-text {
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 2.5px;
+    font-size: 0.82rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #3A5BD9;
+    color: var(--ink);
     white-space: nowrap;
 }
 
 .section-line {
     flex: 1;
-    height: 1.5px;
-    background: #C5D1F7;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        var(--blue-dark) 0%,
+        var(--blue) 52%,
+        rgba(37,99,235,0.16) 100%
+    );
+    box-shadow: 0 0 12px rgba(37,99,235,0.18);
 }
 
+/* CARDS */
 .st-key-about_box,
-.st-key-cv_box,
-.st-key-project_1_box,
-.st-key-project_2_box,
-.st-key-project_3_box,
-.st-key-project_4_box {
-    background: #ffffff;
-    border: 1px solid #D4DCFA;
-    border-radius: 12px;
-    padding: 1.8rem 2rem;
-    margin-bottom: 1rem;
+.st-key-cv_box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.55rem 1.65rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
 }
 
+.st-key-about_box:hover,
+.st-key-cv_box:hover {
+    box-shadow: 0 14px 36px rgba(37,99,235,0.10);
+}
+
+/* PROJECT CARDS — sober framing, no blue side bar */
 .st-key-project_1_box,
 .st-key-project_2_box,
 .st-key-project_3_box,
 .st-key-project_4_box {
-    border-left: 3px solid #2D5BE3;
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(226,232,240,0.95);
+    border-radius: 18px;
+    padding: 1.55rem 1.65rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+    overflow: hidden;
+    position: relative;
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.15s ease,
+        border-color 0.2s ease;
+}
+
+.st-key-project_1_box:hover,
+.st-key-project_2_box:hover,
+.st-key-project_3_box:hover,
+.st-key-project_4_box:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 14px 36px rgba(37,99,235,0.10);
+    transform: translateY(-2px);
 }
 
 .presentation-text {
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.9;
-    color: #3A4A7A;
+    font-size: 0.98rem;
+    font-weight: 400;
+    line-height: 1.82;
+    color: #374151;
     margin-bottom: 1.2rem;
-    max-width: 74ch;
+    max-width: 78ch;
 }
 
 .project-header {
     display: flex;
     align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
 }
 
 .project-num {
-    font-family: 'Space Mono', monospace;
-    font-size: 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
     font-weight: 700;
-    color: #C5D1F7;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 0.22rem 0.62rem;
 }
 
 .project-title {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #0F1A3E;
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    font-size: 1.16rem;
+    font-weight: 850;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+    padding-bottom: 0.42rem;
 }
 
+.project-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        var(--blue-dark) 0%,
+        var(--blue) 62%,
+        rgba(37,99,235,0.18) 100%
+    );
+    box-shadow: 0 0 10px rgba(37,99,235,0.15);
+}
+
+/* BADGES / PILLS */
 .badge-groups {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.15rem;
 }
 
 .badge-group {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     flex-wrap: wrap;
 }
 
 .badge-category {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.63rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #8899CC;
-    min-width: 110px;
+    color: var(--soft);
+    min-width: 122px;
 }
 
 .badge-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.4rem;
 }
 
 .badge {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.63rem;
-    border-radius: 4px;
-    padding: 0.2rem 0.55rem;
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 650;
+    border-radius: 999px;
+    padding: 0.28rem 0.68rem;
     border: 1px solid;
 }
 
-.badge-blue {
-    color: #1A3ABF;
-    background: #EBF0FF;
-    border-color: #B8C8F8;
-}
+.badge-blue   { color: #1e40af; background: #eff6ff; border-color: #bfdbfe; }
+.badge-teal   { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+.badge-violet { color: #3730a3; background: #eef2ff; border-color: #c7d2fe; }
 
-.badge-teal {
-    color: #0F6E56;
-    background: #E0FAF3;
-    border-color: #9FE1CB;
-}
-
-.badge-violet {
-    color: #4A35A8;
-    background: #EEECFD;
-    border-color: #C8C2F2;
-}
-
-.st-key-hero_box .badge-category {
-    color: rgba(255,255,255,0.45);
-}
-
-.st-key-hero_box .badge-blue {
+.st-key-hero_box .badge-category { color: rgba(255,255,255,0.55); }
+.st-key-hero_box .badge {
     color: #ffffff;
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.13);
+    border-color: rgba(255,255,255,0.28);
 }
+.st-key-hero_box .badge-teal { color: #bbf7d0; }
+.st-key-hero_box .badge-violet { color: #ddd6fe; }
 
-.st-key-hero_box .badge-teal {
-    color: #9FE1CB;
-    background: rgba(13,148,120,0.25);
-    border-color: rgba(159,225,203,0.35);
-}
-
-.st-key-hero_box .badge-violet {
-    color: #C8C2F2;
-    background: rgba(83,74,183,0.3);
-    border-color: rgba(200,194,242,0.35);
-}
-
+/* IMAGES / CAROUSEL */
 .image-frame {
     margin: 1rem 0 0.5rem;
-    border-radius: 8px;
+    border-radius: 14px;
     overflow: hidden;
-    border: 1px solid #D4DCFA;
-    background: #F8F9FF;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+}
+
+.image-frame img {
+    display: block;
+    border-radius: 14px;
 }
 
 .carousel-counter {
     text-align: center;
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
-    letter-spacing: 2px;
-    color: #A0AECF;
-    margin-top: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--soft);
+    margin-top: 0.85rem;
 }
 
 .empty-box {
-    border: 1px dashed #C5D1F7;
-    border-radius: 8px;
-    padding: 2rem;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 2.2rem;
     text-align: center;
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
-    letter-spacing: 1.5px;
-    color: #A0AECF;
+    letter-spacing: 0.12em;
+    color: var(--soft);
+    background: rgba(248,250,252,0.9);
 }
 
+/* BUTTONS */
 .stButton > button {
-    min-height: 44px;
+    min-height: 42px;
     border-radius: 8px !important;
-    border: 1.5px solid #C5D1F7 !important;
-    background: #ffffff !important;
-    color: #2D5BE3 !important;
-    font-size: 1.1rem !important;
-    font-weight: 600 !important;
+    border: 1px solid var(--line) !important;
+    background: rgba(255,255,255,0.92) !important;
+    color: var(--blue-dark) !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
     width: 100%;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.06) !important;
+}
+
+.stButton > button:hover {
+    border-color: #bfdbfe !important;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.12) !important;
 }
 
 .stDownloadButton > button {
     width: 100%;
-    min-height: 54px;
-    border-radius: 8px !important;
-    border: 1.5px solid #C5D1F7 !important;
-    background: #ffffff !important;
-    color: #0F1A3E !important;
-    font-size: 0.82rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 2px;
+    min-height: 52px;
+    border-radius: 10px !important;
+    border: none !important;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue)) !important;
+    color: #ffffff !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.28) !important;
 }
 
-a[data-testid="stLinkButton"] {
+.stDownloadButton > button:hover {
+    opacity: 0.94 !important;
+    box-shadow: 0 8px 22px rgba(37,99,235,0.38) !important;
+}
+
+/* Link buttons — same visual style as Download CV buttons.
+   Streamlit versions may render link buttons either as a[data-testid="stLinkButton"]
+   or as div[data-testid="stLinkButton"] > a, so both selectors are targeted. */
+a[data-testid="stLinkButton"],
+div[data-testid="stLinkButton"] > a,
+div[data-testid="stLinkButton"] a,
+.stLinkButton a {
     display: inline-flex !important;
-    justify-content: center;
-    align-items: center;
+    justify-content: center !important;
+    align-items: center !important;
     width: 100% !important;
-    min-height: 48px !important;
-    border-radius: 8px !important;
-    background: #2D5BE3 !important;
+    min-height: 52px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue)) !important;
+    background-color: var(--blue) !important;
     color: #ffffff !important;
-    font-size: 0.82rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
     text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.28) !important;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease !important;
+}
+
+a[data-testid="stLinkButton"]:hover,
+div[data-testid="stLinkButton"] > a:hover,
+div[data-testid="stLinkButton"] a:hover,
+.stLinkButton a:hover {
+    opacity: 0.94 !important;
+    box-shadow: 0 8px 22px rgba(37,99,235,0.38) !important;
+    transform: translateY(-1px) !important;
+}
+
+a[data-testid="stLinkButton"] *,
+div[data-testid="stLinkButton"] a *,
+a[data-testid="stLinkButton"]:visited,
+a[data-testid="stLinkButton"]:active,
+div[data-testid="stLinkButton"] a:visited,
+div[data-testid="stLinkButton"] a:active {
+    color: #ffffff !important;
+}
+
+
+/* Footer / caption harmonisation */
+.stCaptionContainer, .stMarkdown p {
+    color: var(--muted);
 }
 """
 
@@ -538,14 +640,13 @@ inject_css(CSS)
 # =========================
 with st.container(key="hero_box"):
     hero_badge_groups = [
-        ("Data Engineering", "blue", ["Python", "SQL", "PostgreSQL", "Data Modeling", "ETL"]),
-        ("Information Systems", "teal", ["Data Quality", "Process Automation", "Business Intelligence", "Power BI"]),
-        ("IBM Z Technologies", "violet", ["z/OS", "COBOL", "JCL", "DB2"]),
+        ("Mainframe Stack", "violet", ["COBOL", "JCL", "z/OS", "DB2", "VSAM", "CICS"]),
+        ("Modern Stack", "blue", ["Python", "SQL", "PostgreSQL", "GCP", "Docker", "GitHub"]),
     ]
 
     st.markdown(
         '<div class="hero-eyebrow">Portfolio — Nicolas Mayeur</div>'
-        '<div class="hero-name">Data Engineer<br>Data & Information Systems</div>'
+        '<div class="hero-name">Mainframe Developer<br>Critical Information Systems & Modernization</div>'
         f'{render_badge_groups(hero_badge_groups)}',
         unsafe_allow_html=True,
     )
@@ -559,7 +660,7 @@ with st.container(key="hero_box"):
 _, col, _ = st.columns([0.3, 9, 0.3])
 
 with col:
-    render_section_label("About", "00 —")
+    render_section_label("Professional Profile", "00 —")
 
     with st.container(key="about_box"):
         text = (
@@ -617,9 +718,9 @@ with col:
 _, col, _ = st.columns([0.3, 9, 0.3])
 
 with col:
-    render_section_label("Selected Projects", "02 —")
+    render_section_label("Featured Projects", "02 —")
 
-    project_order = ["project_4", "project_1", "project_2", "project_3"]
+    project_order = ["project_4", "project_1", "project_2"]
 
     for project_key in project_order:
         render_project_carousel(
